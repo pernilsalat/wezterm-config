@@ -1,8 +1,11 @@
+local wezterm = require('wezterm')
 local gpu_adapters = require('utils.gpu-adapter')
 local backdrops = require('utils.backdrops')
 local colors = require('colors.custom')
 
 return {
+   font = wezterm.font('JetBrains Mono'),
+   font_size = 14.0,
    max_fps = 120,
    front_end = 'WebGpu', ---@type 'WebGpu' | 'OpenGL' | 'Software'
    webgpu_power_preference = 'HighPerformance',
@@ -25,11 +28,11 @@ return {
    background = backdrops:initial_options(false),
 
    -- scrollbar
-   enable_scroll_bar = true,
+   enable_scroll_bar = false,
 
    -- tab bar
    enable_tab_bar = true,
-   hide_tab_bar_if_only_one_tab = false,
+   hide_tab_bar_if_only_one_tab = true,
    use_fancy_tab_bar = false,
    tab_max_width = 25,
    show_tab_index_in_tab_bar = false,
@@ -38,15 +41,15 @@ return {
    -- command palette
    command_palette_fg_color = '#b4befe',
    command_palette_bg_color = '#11111b',
-   command_palette_font_size = 12,
+   command_palette_font_size = 14,
    command_palette_rows = 25,
 
    -- window
    window_padding = {
       left = 0,
       right = 0,
-      top = 10,
-      bottom = 7.5,
+      top = 0,
+      bottom = 0,
    },
    adjust_window_size_when_changing_font_size = false,
    window_close_confirmation = 'NeverPrompt',
@@ -71,4 +74,7 @@ return {
       fade_out_duration_ms = 250,
       target = 'CursorColor',
    },
+
+   window_decorations = 'NONE',
+   color_scheme = 'Catppuccin Mocha',
 }

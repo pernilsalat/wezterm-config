@@ -4,6 +4,8 @@ local options = {
    default_prog = {},
    launch_menu = {},
 }
+local shell = os.getenv("SHELL") or "/bin/bash"
+options.default_prog = { shell, "-l" }
 
 if platform.is_win then
    options.default_prog = { 'pwsh', '-NoLogo' }
@@ -27,7 +29,8 @@ elseif platform.is_mac then
       { label = 'Zsh', args = { 'zsh', '-l' } },
    }
 elseif platform.is_linux then
-   options.default_prog = { 'fish', '-l' }
+   -- options.default_prog = { "/bin/zsh", "-l", "-c", "--", "tmux new-session -As main" }
+   options.default_prog = { "zsh", "-l" }
    options.launch_menu = {
       { label = 'Bash', args = { 'bash', '-l' } },
       { label = 'Fish', args = { 'fish', '-l' } },
